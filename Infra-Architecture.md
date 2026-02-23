@@ -52,3 +52,26 @@ graph TD
     style Python fill:#f96,stroke:#333,stroke-width:2px
     style Gemini fill:#6cf,stroke:#333,stroke-width:2px
     style Trivy fill:#bbf,stroke:#333,stroke-width:2px
+```
+
+## 📂 Project Directory Structure
+
+```text
+my-devsecops-project/
+├── .github/                # GitHub Actions 자동화 워크플로우
+│   └── workflows/
+│       └── main.yml        # CI/CD 파이프라인 설정 (Build, Scan, Deploy)
+├── automation/             # 보안 분석 및 AI 연동 로직
+│   ├── analyze.py          # Gemini AI 기반 보안 리포트 생성 스크립트
+│   └── requirements.txt    # Python 의존성 관리
+├── web/                    # 프론트엔드/백엔드 웹 서비스
+│   ├── Dockerfile          # Web 컨테이너 빌드 설정
+│   └── src/                # 웹 소스 코드
+├── db/                     # 데이터베이스 레이어
+│   ├── Dockerfile          # DB 컨테이너 빌드 설정
+│   └── init.sql            # 초기 스키마 및 데이터
+└── k8s/                    # Kubernetes 오케스트레이션
+    ├── deployment.yaml     # Pod 및 ReplicaSet 정의
+    ├── service.yaml        # 내부/외부 네트워킹 설정
+    └── network-policy.yaml # L4 보안 정책 (Web-DB 3306 포트 제어)
+```
