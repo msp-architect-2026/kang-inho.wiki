@@ -1,13 +1,17 @@
-2-Tier 구성 및 보안 차단 방식
+```mermaid
+graph TD
+    subgraph "Ubuntu Host OS"
+        subgraph "K3s Cluster"
+            subgraph "Web Namespace"
+                NGINX[Nginx Web Pod]
+            end
+            subgraph "DB Namespace"
+                DB[MySQL DB Pod]
+            end
+            NetPol(Network Policy) -- "Allow 3306" --> DB
+        end
+    end
 
-<img width="688" height="514" alt="image" src="https://github.com/user-attachments/assets/7ab14c08-4d73-4fe1-81f0-c5566249e170" />
-
-### **계층별 역할**
-
-외부 사용자의 접점이 되는 Web 계층과 데이터 저장소인 DB 계층을 논리적으로 분리하여, 단일 지점 장애(SPOF)를 방지하고 외부 공격으로부터 핵심 데이터를 보호하는 구조를 지향.
-
-- **Web Namespace (Public Zone 역할):** 사용자의 요청을 최초로 수신하는 계층.
-    - **Nginx**를 리버스 프록시 및 웹 서버로 배치하여 정적 콘텐츠 처리와 트래픽 분산을 담당.
-    - 외부 인터넷과 통신이 가능한 영역이지만, 실제 비즈니스 로직과 데이터는 포함하지 않아 침해 사고 시 피해 범위를 최소화.
-- **DB Namespace (Private Zone 역할):** 핵심 자산인 데이터가 저장되는 계층.
-    - 외부와의 직접적인 연결을 원천 차단하며, 오직 내부 네트워크를 통해서만 접근 가능하도록 설계된 안전 구역.
+    Trivy[Trivy Scanner] -- "Scan JSON" --> Gemini((Gemini AI API))
+    Gemini -- "Fix Guide" --> NGINX
+    NGINX -- "Log Data" --> Gemini
