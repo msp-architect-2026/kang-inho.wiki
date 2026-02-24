@@ -28,30 +28,35 @@
 
 ```mermaid
 graph TD
-    subgraph "Developer Zone"
-        Dev[Developer] -- "Git Push (Dockerfile)" --> GH[GitHub Repository]
+    %% 1. Developer Zone (사용자의 행동)
+    subgraph Developer_Zone [Developer Zone]
+        A[Code Push]
     end
 
-    subgraph "Security Pipeline (Automation)"
-        GH -- "Trigger" --> Build[Docker Build]
-        Build --> Trivy[Trivy Scanner]
-        Trivy -- "Scan Result (JSON)" --> Python[Python Analyzer]
-        Python -- "Request Analysis" --> Gemini((Gemini AI API))
-        Gemini -- "Fix Guide" --> Python
-        Python -- "Auto-Post Issue" --> GHI[GitHub Issues]
+    %% 2. Security Pipeline (모든 자동화 공정)
+    subgraph Security_Pipeline [Security Pipeline - GitHub Actions]
+        A -->|Trigger| B[Docker Build]
+        B --> C[Trivy Scanner]
+        C -->|Scan Result JSON| D[Python Analyzer]
+        
+        D -.->|Request Analysis| E((Gemini AI))
+        E -.->|Fix Guide| D
+        
+        D -->|Auto-Post| F[GitHub Issues]
     end
 
-    subgraph "K3s Cluster (Runtime)"
-        Trivy -- "If Safe: Deploy" --> K3s[K3s Cluster]
-        K3s --> WebNS[Web Namespace]
-        K3s --> DBNS[DB Namespace]
-        WebNS -- "Allow 3306" --> NP[Network Policy]
-        NP --> DBNS
+    %% 3. Runtime Zone (최종 배포 구역)
+    subgraph Runtime_Zone [K3s Cluster - Runtime]
+        D ==>|If Safe: Deploy| G[K3s Cluster]
+        G --> H[Web Pod]
+        G --> I[DB Pod]
+        H <-->|Network Policy| I
     end
 
-    style Python fill:#f96,stroke:#333,stroke-width:2px
-    style Gemini fill:#6cf,stroke:#333,stroke-width:2px
-    style Trivy fill:#bbf,stroke:#333,stroke-width:2px
+    
+    style D fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#33ccff,stroke:#333,stroke-width:2px
+    style G fill:#b3e6b3,stroke:#333,stroke-width:3px
 ```
 
 ## 📂 Project Directory Structure
