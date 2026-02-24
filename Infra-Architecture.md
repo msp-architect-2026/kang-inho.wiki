@@ -17,7 +17,7 @@
 
 - Network Policy를 적용하여 동적 방화벽 구축.
 
-- Web Pod에서 DB Pod로의 통신은 **MySQL 표준 포트(3306)**만 화이트리스트로 허용하고 나머지 모든 트래픽은 원천 차단(Deny-all).
+- Web Pod에서 DB Pod로의 통신은 MySQL 표준 포트(3306)만 화이트리스트로 허용하고 나머지 모든 트래픽은 원천 차단(Deny-all).
 
 ## 4. AI Intelligence & DevSecOps Layer (Automation)
 - 보안 스캐닝: Trivy를 통해 이미지 빌드 시점의 취약점(CVE) 및 OS 결함 탐지.
