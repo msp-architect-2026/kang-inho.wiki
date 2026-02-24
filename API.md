@@ -1,4 +1,4 @@
-# API Specification
+# API 설계
 
 ## 1. 개요
 - Base URL: http://<node-ip>:<port>/
