@@ -1,30 +1,26 @@
 아키텍처 계층별 상세 명세
 
 ## 1. Host Layer (Infrastructure)
-- 환경: Ubuntu 기반의 독립된 베어메탈/로컬 서버 환경.
+환경: Ubuntu 기반의 독립된 서버 환경.
 
-- 역할: 컨테이너 런타임 및 K3s 클러스터가 구동되는 물리적/논리적 기반 제공.
+역할: Docker 엔진을 통한 이미지 빌드 및 K3s 클러스터 구동을 위한 리소스 제공.
 
 ## 2. Platform Layer (Orchestration)
-- 환경: 경량화된 Kubernetes 엔진인 K3s 활용.
+환경: 경량화된 Kubernetes 엔진인 K3s.
 
-- 격리 전략: web과 db 네임스페이스(Namespace)를 물리적으로 분리하여 관리 효율성 및 보안성 극대화.
+격리 전략: web과 db를 별도의 네임스페이스로 나누기보다는, 하나의 전용 네임스페이스(예: prod-app) 안에서 레이블(Label)로 관리하는 것을 추천합니다.
 
 ## 3. Security Layer (Multi-layered Defense)
-- External Security: Ingress 및 Service 설정을 통한 외부 사용자 트래픽 제어.
+External Security: Ingress(대문)를 통해 80/443 트래픽만 허용.
 
-- Internal Security (Micro-segmentation):
-
-- Network Policy를 적용하여 동적 방화벽 구축.
-
-- Web Pod에서 DB Pod로의 통신은 MySQL 표준 포트(3306)만 화이트리스트로 허용하고 나머지 모든 트래픽은 원천 차단(Deny-all).
+전략: Web Pod에서 DB Pod 방향의 Egress 및 DB Pod의 Ingress 정책을 상호 적용하여 완벽한 동적 방화벽 구현.
 
 ## 4. AI Intelligence & DevSecOps Layer (Automation)
-- 보안 스캐닝: Trivy를 통해 이미지 빌드 시점의 취약점(CVE) 및 OS 결함 탐지.
+보안 스캐닝: Trivy를 활용한 OS 패키지 및 Python 라이브러리(Pip) 통합 스캔.
 
-- 지능형 분석: Python 분석기가 Trivy의 JSON 데이터를 정제하여 Gemini AI에 전달.
+지능형 분석: Python 분석기가 스캔 결과 중 High/Critical 등급만 필터링하여 Gemini AI에 전달.
 
-- 자동 리포팅: Gemini AI가 생성한 '보안 조치 가이드(원인, 문제점, 해결 코드)'를 GitHub Issues에 자동으로 게시하여 취약점 이력 관리 및 조치 자동화 구현.
+자동 리포팅: GitHub Issues 자동 게시 및 배포 승인/차단 결정(Gatekeeper 역할) 수행.
 
 ```mermaid
 graph TD
