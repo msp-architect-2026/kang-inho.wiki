@@ -59,20 +59,29 @@ graph TD
 
 ```text
 my-devsecops-project/
-├── .github/                # GitHub Actions 자동화 워크플로우
+├── .github/
 │   └── workflows/
-│       └── main.yml        # CI/CD 파이프라인 설정 (Build, Scan, Deploy)
-├── automation/             # 보안 분석 및 AI 연동 로직
-│   ├── analyze.py          # Gemini AI 기반 보안 리포트 생성 스크립트
-│   └── requirements.txt    # Python 의존성 관리
-├── web/                    # 프론트엔드/백엔드 웹 서비스
-│   ├── Dockerfile          # Web 컨테이너 빌드 설정
-│   └── src/                # 웹 소스 코드
-├── db/                     # 데이터베이스 레이어
-│   ├── Dockerfile          # DB 컨테이너 빌드 설정
-│   └── init.sql            # 초기 스키마 및 데이터
-└── k8s/                    # Kubernetes 오케스트레이션
-    ├── deployment.yaml     # Pod 및 ReplicaSet 정의
-    ├── service.yaml        # 내부/외부 네트워킹 설정
-    └── network-policy.yaml # L4 보안 정책 (Web-DB 3306 포트 제어)
+│       └── main.yml            # CI/CD 파이프라인 (Build -> Scan -> Analyze -> Deploy)
+├── automation/
+│   ├── analyze.py             # Gemini AI 연동 및 취약점 분석 로직 (Namespace 통합 감시)
+│   └── requirements.txt        # Python 의존성 (google-generativeai, kubernetes 등)
+├── web/
+│   ├── src/                    # FastAPI 소스 코드 (DB 주소를 'db-service.db'로 설정)
+│   └── Dockerfile              # Web 컨테이너 빌드 (Python 3.9-slim 사용)
+├── db/
+│   ├── init.sql                # PostgreSQL 초기 스키마 (User, Table 생성)
+│   └── Dockerfile              # DB 컨테이너 빌드 (Postgres-Alpine 사용)
+├── k8s/                        # Kubernetes 매니페스트 (정석 분리형)
+│   ├── namespaces.yaml         # [중요] web, db 네임스페이스 생성 정의
+│   ├── web/                    # Web 관련 자원
+│   │   ├── deployment.yaml     # namespace: web 명시
+│   │   └── service.yaml        # 외부 노출용 Service
+│   ├── db/                     # DB 관련 자원
+│   │   ├── deployment.yaml     # namespace: db 명시
+│   │   ├── service.yaml        # 내부 전용 Service (Port: 5432)
+│   │   └── pvc.yaml            # 데이터 영속성을 위한 볼륨 설정
+│   └── security/               # 보안 정책 전용
+│       ├── network-policy.yaml # [핵심] Namespace 간 L4 포트 제어 (5432 허용)
+│       └── secrets.yaml        # DB 인증 정보 (Secret) - 실제로는 Actions에서 주입
+└── .gitignore                  # 민감 정보 및 불필요 파일 제외
 ```
