@@ -93,7 +93,7 @@ my-devsecops-project/
 │   │   ├── service.yaml        # 내부 전용 Service (Port: 5432)
 │   │   └── pvc.yaml            # 데이터 영속성을 위한 볼륨 설정
 │   └── security/               # 보안 정책 전용
-│       ├── network-policy.yaml # [핵심] Namespace 간 L4 포트 제어 (5432 허용)
+│       ├── network-policy.yaml # Namespace 간 L4 포트 제어 (5432 허용)
 │       └── secrets.yaml        # DB 인증 정보 (Secret) - 실제로는 Actions에서 주입
 └── .gitignore                  # 민감 정보 및 불필요 파일 제외
 ```
