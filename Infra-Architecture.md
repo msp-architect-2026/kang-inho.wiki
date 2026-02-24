@@ -1,4 +1,4 @@
-아키텍처 계층별 상세 명세
+# 아키텍처 계층별 상세 명세
 
 ## 1. Host Layer (Infrastructure)
 - 환경: Ubuntu 기반의 독립된 베어메탈 또는 로컬 서버 환경.
