@@ -34,7 +34,7 @@ graph TD
     end
 
     %% 2. Security Pipeline (모든 자동화 공정)
-    subgraph Security_Pipeline [Security Pipeline - GitHub Actions]
+    subgraph Security_Pipeline [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pipeline]
         A -->|Trigger| B[Docker Build]
         B --> C[Trivy Scanner]
         C -->|Scan Result JSON| D[Python Analyzer]
