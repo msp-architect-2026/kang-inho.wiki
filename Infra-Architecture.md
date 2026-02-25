@@ -46,38 +46,12 @@
 
   - 자동 리포팅: 식별된 취약점에 대해 Gemini AI가 생성한 '조치 가이드(원인, 해결 코드)'를 GitHub Issues에 자동 게시하여 취약점 이력 관리 자동화.
 
-```mermaid
-graph TD
-    %% 1. Developer Zone (사용자의 행동)
-    subgraph Developer_Zone [Developer Zone]
-        A[Code Push]
-    end
+<img width="937" height="614" alt="image" src="https://github.com/user-attachments/assets/deee38a2-2814-4811-9169-37db55bc7078" />
 
-    %% 2. Security Pipeline (모든 자동화 공정)
-    subgraph Security_Pipeline [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pipeline]
-        A -->|Trigger| B[Docker Build]
-        B --> C[Trivy Scanner]
-        C -->|Scan Result JSON| D[Python Analyzer]
-        
-        D -.->|Request Analysis| E((Gemini AI))
-        E -.->|Fix Guide| D
-        
-        D -->|Auto-Post| F[GitHub Issues]
-    end
+<img width="656" height="817" alt="인프라 프로젝트 구성도2" src="https://github.com/user-attachments/assets/9ef562d8-93ca-429a-a781-e3695a7c63c0" />
 
-    %% 3. Runtime Zone (최종 배포 구역)
-    subgraph Runtime_Zone [K3s Cluster - Runtime]
-        D ==>|If Safe: Deploy| G[K3s Cluster]
-        G --> H[Web Pod]
-        G --> I[DB Pod]
-        H <-->|Network Policy| I
-    end
 
-    
-    style D fill:#f96,stroke:#333,stroke-width:2px
-    style E fill:#33ccff,stroke:#333,stroke-width:2px
-    style G fill:#b3e6b3,stroke:#333,stroke-width:3px
-```
+
 
 ## 📂 Project Directory Structure
 
