@@ -48,7 +48,7 @@
 <p align="center">
 <img width="937" height="614" alt="image" src="https://github.com/user-attachments/assets/deee38a2-2814-4811-9169-37db55bc7078" />
 
-<img width="656" height="817" alt="인프라 프로젝트 구성도2" src="https://github.com/user-attachments/assets/9ef562d8-93ca-429a-a781-e3695a7c63c0" />
+<img width="547" height="827" alt="image" src="https://github.com/user-attachments/assets/5905a665-5032-4f7f-92c0-81a8e5e758f7" />
 </p>
 
 
