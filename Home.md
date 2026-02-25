@@ -4,7 +4,7 @@ Welcome to the kang-inho wiki!
 
 ### 프로젝트 구현을 위한 세부 설계 정보는 각 위키 페이지에서 관리함.
 
-- [Infra & Architecture]: K3s 클러스터 구조 및 네트워크 정책 설계 정보.
+- [Infra & Application]: K3s 클러스터 구조, 네트워크 정책 설계 정보, 사용 기술 스택.
 
 - [ERD]: 서비스 및 보안 데이터 통합 스키마 명세.
 
