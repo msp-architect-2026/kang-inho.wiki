@@ -54,3 +54,26 @@
 단점 | MySQL 대비 설정이 다소 복잡함 | 복잡한 트랜잭션 시 성능 저하 | RDBMS 대비 트랜잭션 보장 약함 | 데이터 휘발성 및 영구 저장 한계
 선정 근거 | 보안 및 지속성: K8s 표준 볼륨(PVC) 연동 및 네트워크 격리 정책 시뮬레이션에 적합하여 데이터 지속성과 보안성을 동시에 확보함. |
 
+```mermaid
+graph LR
+    subgraph "Application Layer"
+        FastAPI[FastAPI Framework]
+        Pydantic[Pydantic Validation]
+    end
+    
+    subgraph "Infrastructure Layer"
+        K3s[K3s Orchestrator]
+        Docker[Docker Container]
+    end
+    
+    subgraph "Security Layer"
+        Trivy[Trivy Scanner]
+        Secret[K8s Secret]
+    end
+
+    FastAPI --> Pydantic
+    Docker --> K3s
+    Trivy -.-> Docker
+    Secret -.-> FastAPI
+```
+
