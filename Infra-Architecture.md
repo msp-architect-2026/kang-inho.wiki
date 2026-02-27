@@ -1,5 +1,35 @@
 # 아키텍처 계층별 상세 명세
 
+```mermaid
+graph TB
+    subgraph "External Access"
+        User((User/Admin)) -->|NodePort/ClusterIP| Svc[K8s Service]
+    end
+
+    subgraph "K3s Cluster Node (Ubuntu VM)"
+        subgraph "Namespace: production"
+            Svc --> AppPod[FastAPI App Pod]
+            AppPod -->|Internal DNS| DBSvc[DB Service]
+            
+            subgraph "Security Boundary"
+                DBSvc --> DBPod[PostgreSQL Pod]
+                Secret[(K8s Secret)] -.->|Inject Env| AppPod
+            end
+        end
+
+        subgraph "Storage Layer"
+            DBPod --> PVC[Persistent Volume Claim]
+            PVC --> PV[Persistent Volume]
+            PV --> HostDisk[(Local Path Provisioner)]
+        end
+    end
+
+    subgraph "DevSecOps Pipeline"
+        Trivy((Trivy Scanner)) -.->|Image Scan| AppPod
+        Trivy -.->|Analyze| Gemini((Gemini AI))
+    end
+```
+
 ## 1. Host Layer (Infrastructure)
 - 환경: Ubuntu 기반 로컬 서버 환경.
 
