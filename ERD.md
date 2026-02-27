@@ -62,3 +62,46 @@
 - users - posts: 1:N 관계 (한 사용자는 여러 게시글 작성 가능).
 
 - security_scans - vulnerability_logs: 1:N 관계 (한 번의 스캔에서 여러 취약점 발견 가능).
+
+```mermaid
+erDiagram
+    USERS ||--o{ POSTS : writes
+    USERS ||--o{ SECURITY_SCANS : executes
+    SECURITY_SCANS ||--o{ VULNERABILITY_LOGS : contains
+
+    USERS {
+        int id PK
+        string username
+        string password_hash
+        string role
+    }
+
+    POSTS {
+        int id PK
+        int user_id FK
+        string title
+        text content
+        datetime created_at
+    }
+
+    SECURITY_SCANS {
+        int id PK
+        int user_id FK
+        string target_type
+        string status
+        datetime scanned_at
+    }
+
+    VULNERABILITY_LOGS {
+        int id PK
+        int scan_id FK
+        string severity
+        string cve_id
+        text ai_analysis_report
+    }
+```
+ - 정규화 증명: 사용자(Users) 한 명이 여러 개의 게시글(Posts)과 보안 스캔(Scans)을 가질 수 있는 1:N 관계를 포현.
+
+ - 보안 데이터 통합: 스캔 결과가 AI 분석 리포트와 어떻게 연결되는지(Vulnerability Logs) 보여줌으로써, 프로젝트의 지능형 보안 측면을 보여줌.
+
+ - 엔지니어링 전문성: PK(Primary Key), FK(Foreign Key) 표시를 통해 데이터베이스 설계 역량을 시각적으로 입증.
