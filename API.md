@@ -59,8 +59,8 @@ sequenceDiagram
     App-->>User: Response JSON (Status: Success)
     deactivate App 
 ```
- - 사용자의 요청 데이터는 FastAPI의 Pydantic 모델을 통해 1차 검증되며, DB의 제약 조건(Constraints)을 통해 2차로 보호.
+ - 데이터 무결성 강조: 사용자의 요청 데이터는 FastAPI의 Pydantic 모델을 통해 1차 검증되며, DB의 제약 조건(Constraints)을 통해 2차로 보호.
 
- - 모든 API 요청은 K8s 내부망(ClusterIP)을 통해 전달되므로 외부 노출 위험 최소화.
+ - 보안 통신: 모든 API 요청은 K8s 내부망(ClusterIP)을 통해 전달되므로 외부 노출 위험 최소화.
 
- - DB 연결 실패나 권한 오류 발생 시, 사용자에게 민감한 시스템 정보를 노출하지 않도록 커스텀 에러 핸들러 적용.
+ - 에러 핸들링: DB 연결 실패나 권한 오류 발생 시, 사용자에게 민감한 시스템 정보를 노출하지 않도록 커스텀 에러 핸들러 적용.
