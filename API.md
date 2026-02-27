@@ -36,3 +36,27 @@ AI 조치 가이드 | GET | /api/security/ai-guide/{cve_id} | Gemini AI가 생�
 헬스 체크 | GET | /health | K3s Liveness/Readiness Probe 응답용
 스캔 데이터 수신 | POST | /api/internal/scan-report | 파이프라인의 Trivy JSON 결과 DB 업데이트
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 사용자 (Client)
+    participant App as FastAPI (Backend)
+    participant Secret as K8s Secret (Security)
+    participant DB as PostgreSQL (Database)
+
+    Note over User, DB: 게시글 생성 (Create Post) 흐름
+    
+    User->>App: POST /posts (JWT + Payload)
+    activate App
+    App->>Secret: DB 접속 정보 요청
+    Secret-->>App: Credentials (Username/Password)
+    
+    App->>DB: INSERT INTO posts (Validation)
+    activate DB
+    DB-->>App: 201 Created (Success)
+    deactivate DB
+    
+    App-->>User: Response JSON (Status: Success)
+    deactivate App 
+```
+
