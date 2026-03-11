@@ -1,79 +1,113 @@
-# 선택 기술 및 선정 근거
-### 1. 운영체제
-분류 | Ubuntu (선정) | Rocky Linux | RHEL | Windows Server
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 광범위한 커뮤니티, 최신 패키지 지원 | CentOS 대안, 기업용 안정성 | 유료 기술 지원, 높은 보안성 | GUI 편의성, MS 친화적
-단점 | 잦은 업데이트 주기 | 보수적인 패키지 업데이트 | 라이선스 비용, 리소스 무거움 | 고가의 라이선스, 리소스 과소비
-선정 근거 | 최적의 레퍼런스: 시스템 로그 분석 및 UFW를 통한 호스트 보안 제어력을 확보하기에 가장 적합함. |
-### 2. 컨테이너
-분류 | Docker (선정) | Containerd | CRI-O | Podman
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 사실상 표준, 사용 편의성 최상 | 경량화, K8s 표준 최적화 | K8s 전용 설계, 보안 강화 | Daemon-less 구조, 보안 유리
-단점 | 데몬 기반 보안 취약점 존재 가능 | 이미지 빌드/관리 도구 별도 필요 | K8s 외부 단독 사용 어려움 | 일부 Docker 기능 미지원
-선정 근거 | 직관적인 연동: 이미지 레이어 구조 이해 및 Trivy 취약점 스캔과의 연동성이 가장 뛰어남.|
-### 3. 쿠버네티스 플랫폼
-분류 | K3s (선정) | EKS / GKE | MiniKube | K3d
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 저사양/로컬 최적화 | 관리형 서비스, 운영 부담 저하 | 단일 노드 테스트 특화 | Docker 위에서 빠른 기동
-단점 | 엔터프라이즈 일부 기능 생략 | 높은 비용, 네트워크 설정 복잡 | 실무/멀티노드 시뮬레이션 한계 | 호스트 네트워크 격리 부족
-선정 근거 | 실무 핵심 기능 구현: 로컬 자원 소모를 최소화하면서 Network Policy(L3/L4 격리) 기능을 완벽히 구현 가능함.| 
-### 4. 보안 스캔 도구
-분류 | Trivy (선정) | Clair | Anchore | Snyk
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 압도적 스캔 속도, 간편함 | 정적 분석 안정성 | 정책 기반 상세 분석 | 방대한 보안 DB, 상용 지원
-단점 | 런타임 실시간 감시 기능 미흡 | DB 구축 및 설정 복잡 | 높은 리소스 점유율 | 무료 플랜 스캔 횟수 제한
-선정 근거 | AI 파이프라인 연동: CVE 데이터를 JSON으로 즉시 추출하여 Gemini AI 분석 파이프라인과 결합하기 가장 용이함. | 
-### 5. AI
-분류 | Gemini AI API (선정) | OpenAI (GPT-4) | Claude 3 | Local LLM (Llama 3)
-| :--- | :--- | :--- | :--- | :--- |
-장점 | Google 생태계 연동, 가성비 우수 | 최상위 추론 능력, 범용성 | 코딩 및 텍스트 분석 탁월 | 데이터 외부 유출 없음 (보안)
-단점 | 특정 지역 정책 제한 가능성 | 높은 API 호출 비용 | API 가용성 및 속도 편차 | 고사양 GPU 필수, 설정 복잡
-선정 근거 | Remediation 최적화: 보안 취약점 스캔 결과를 분석하여 즉시 적용 가능한 조치 가이드를 제공하는 데 있어 분석 속도와 비용 효율이 가장 뛰어남. | 
-### 6. 자동화/제어 (CI/CD)
-분류 | GitHub Actions (선정) | Jenkins | GitLab CI | ArgoCD
-| :--- | :--- | :--- | :--- | :--- |
-장점 | GitHub 저장소 완벽 통합, 간편함 | 방대한 플러그인, 높은 자유도 | 내장 보안 스캔 기능 강화 | GitOps 구현에 최적화
-단점 | 복잡한 워크플로우 시 제약 존재 | 별도 서버 관리 및 유지보수 필요 | 자체 호스팅 시 리소스 소모 큼 | CI 기능 없이 CD에 집중됨
-선정 근거 | DevSecOps 자동화: 코드 Push 시 빌드부터 AI 보안 스캔까지 전 과정을 별도 서버 구축 없이 구현하여 운영 효율성을 극대화함. | 
-### 7. 개발 언어
-분류 | Python (선정) | Go (Golang) | Node.js | Java
-| :--- | :--- | :--- | :--- | :--- |
-장점 | AI/데이터 분석 라이브러리 압도적 | 동시성 처리 및 실행 속도 빠름 | 비동기 I/O, 빠른 프로토타이핑 | 기업용 시스템 안정성 검증
-단점 | 컴파일 언어 대비 실행 속도 느림 | 학습 곡선 존재, 라이브러리 부족 | 대규모 연산 시 성능 취약 | 설정이 무겁고 리소스 소모 큼
-선정 근거 | 생태계 통합: AI 모델 연동 및 데이터 가공에 최적화되어 있으며, 앱과 분석 스크립트의 언어를 일치시켜 개발 생산성을 높임. | 
-### 8. 웹 서버
-분류 | FastAPI (선정) | Flask | Django | Spring Boot
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 비동기 지원, 압도적 실행 속도 | 가볍고 직관적인 프레임워크 | 풀스택 기능 내장으로 빠른 개발 | 엔터프라이즈 표준 아키텍처
-단점 | 비교적 최신 기술로 레퍼런스 적음 | 대규모 프로젝트 시 구조 설계 필요 | 무겁고 설정이 정형화되어 있음 | 학습 곡선이 매우 높고 무거움
-선정 근거 | 경량 고성능: 비동기 I/O 기반으로 K3s와 같은 경량 컨테이너 환경에서 최소한의 리소스로 고성능 동작을 보장함. | 
-### 9. DB
-분류 | PostgreSQL (선정) | MySQL | MongoDB (NoSQL) | Redis (Cache)
-| :--- | :--- | :--- | :--- | :--- |
-장점 | 표준 SQL 준수, 복잡한 쿼리 강점 | 설치/사용 용이, 높은 범용성 | 비정형 데이터 저장 및 확장성 | 인메모리 기반 극도로 빠른 속도
-단점 | MySQL 대비 설정이 다소 복잡함 | 복잡한 트랜잭션 시 성능 저하 | RDBMS 대비 트랜잭션 보장 약함 | 데이터 휘발성 및 영구 저장 한계
-선정 근거 | 보안 및 지속성: K8s 표준 볼륨(PVC) 연동 및 네트워크 격리 정책 시뮬레이션에 적합하여 데이터 지속성과 보안성을 동시에 확보함. |
 
-```mermaid
-graph LR
-    subgraph "Application Layer"
-        FastAPI[FastAPI Framework]
-        Pydantic[Pydantic Validation]
-    end
-    
-    subgraph "Infrastructure Layer"
-        K3s[K3s Orchestrator]
-        Docker[Docker Container]
-    end
-    
-    subgraph "Security Layer"
-        Trivy[Trivy Scanner]
-        Secret[K8s Secret]
-    end
+## 기술 스택 선택 근거
 
-    FastAPI --> Pydantic
-    Docker --> K3s
-    Trivy -.-> Docker
-    Secret -.-> FastAPI
+### 컨테이너 오케스트레이션
+
+| 항목 | k3s | k8s | Docker Swarm |
+|------|------|------|------|
+| 리소스 사용량 | 낮음 | 높음 | 낮음 |
+| 설치 난이도 | 쉬움 | 어려움 | 쉬움 |
+| 기능 완성도 | 높음 | 높음 | 낮음 |
+| 단일 노드 지원 | O | O | O |
+| kubectl 호환 | O | O | X |
+
+k3s는 k8s와 동일한 API를 제공하면서 리소스 사용량이 적어 단일 VM 환경에서 운영하기 적합합니다. Docker Swarm은 설치가 간편하지만 기능이 제한적이고, 순수 k8s는 단일 노드 실습 환경에서 운영하기에 리소스 부담이 크기 때문에 k3s를 선택했습니다. 본 프로젝트는 DevSecOps 파이프라인 구축 및 검증이 주 목적으로, 추가 VM 자원 확보 없이 단일 노드 환경에서 진행했습니다.
+
+---
+
+### 웹 프레임워크
+
+| 항목 | FastAPI | Django | Flask |
+|------|------|------|------|
+| 성능 | 높음 | 중간 | 중간 |
+| 학습 난이도 | 낮음 | 높음 | 낮음 |
+| 비동기 지원 | O | 부분 | X |
+| 자동 API 문서 | O | X | X |
+| ORM 내장 | X | O | X |
+
+FastAPI는 비동기 처리를 기본으로 지원하고 Swagger UI 기반 자동 API 문서를 제공합니다. Django는 기능이 풍부하지만 학습 난이도가 높고 구조가 무거우며, Flask는 가볍지만 비동기 처리가 기본 지원되지 않습니다. Python 기반 경량 프레임워크 중 성능과 개발 편의성을 모두 갖춘 FastAPI를 선택했습니다.
+
+---
+
+### 보안 스캔 도구
+
+| 항목 | Trivy | Snyk | Grype |
+|------|------|------|------|
+| 오픈소스 | O | 부분 | O |
+| GitHub Actions 연동 | O | O | O |
+| 스캔 범위 | OS/라이브러리/IaC/Secret | OS/라이브러리 | OS/라이브러리 |
+| 설치 난이도 | 쉬움 | 쉬움 | 쉬움 |
+| 무료 사용 | O | 제한적 | O |
+
+Trivy는 완전 오픈소스로 무료 사용이 가능하며 컨테이너 이미지, IaC 설정 파일, Secret까지 스캔 범위가 넓습니다. Snyk은 무료 사용에 제한이 있고, Grype는 오픈소스이지만 스캔 범위가 Trivy에 비해 좁습니다. GitHub Actions 공식 액션을 제공하고 스캔 범위가 넓은 Trivy를 선택했습니다.
+
+---
+
+### 데이터베이스
+
+| 항목 | PostgreSQL | MySQL | MongoDB |
+|------|------|------|------|
+| 데이터 구조 | 관계형 | 관계형 | 비관계형 |
+| JSON 지원 | O | 부분 | O |
+| 트랜잭션 | O | O | 부분 |
+| SQLAlchemy 호환 | O | O | X |
+| 복잡한 쿼리 | 높음 | 중간 | 낮음 |
+
+PostgreSQL은 관계형 데이터베이스로 트랜잭션 처리와 복잡한 쿼리에 강점이 있습니다. MongoDB는 비관계형 구조로 사용자, 게시글 간 관계 정의가 불편하고, MySQL은 PostgreSQL에 비해 복잡한 쿼리 처리 성능이 낮습니다. SQLAlchemy와의 호환성과 관계형 데이터 구조에 적합한 PostgreSQL을 선택했습니다.
+
+## 전체 앱 구조 설명
+
+본 애플리케이션은 FastAPI 기반의 서버 사이드 렌더링(SSR) 방식으로 구성되어 있습니다.
+Jinja2 템플릿 엔진을 통해 HTML을 렌더링하며, 별도의 프론트엔드 프레임워크 없이
+Python 백엔드에서 모든 요청을 처리합니다.
+
+### 요청 처리 흐름
+
+사용자 요청 → FastAPI 라우터 → 세션 인증 확인 → DB 조회(SQLAlchemy) → Jinja2 템플릿 렌더링 → 응답 반환
+
+### 사용자 권한 구조
+
+| 권한 | 접근 가능 페이지 |
+|------|------|
+| 비로그인 | 로그인, 회원가입 |
+| 일반 사용자 | 게시글 목록, 작성, 수정, 삭제, 내 게시글, 댓글 작성/수정/삭제 |
+| 관리자 | 전체 사용자 관리, 전체 게시글 관리, Trivy 스캔 이력, 대시보드, 댓글 삭제 |
+
+## 주요 컴포넌트 설명
+
+| 컴포넌트 | 설명 |
+|------|------|
+| main.py | 애플리케이션 진입점. 라우터, DB 모델, 인증 로직 포함 |
+| SessionMiddleware | 세션 기반 사용자 인증 처리 |
+| SQLAlchemy ORM | DB 모델 정의 및 쿼리 처리 |
+| Jinja2 Templates | 서버 사이드 HTML 렌더링 |
+| CryptContext(bcrypt) | 비밀번호 해시 암호화 |
+| Gemini AI Client | 취약점 분석 연동 |
+
+## 디렉터리 구조
+```meramid
+kang-inho/
+├── .github/
+│   ├── scripts/          # AI 분석 스크립트
+│   └── workflows/        # GitHub Actions 파이프라인
+├── app/
+│   ├── main.py           # FastAPI 애플리케이션 메인
+│   ├── static/           # CSS, JS 정적 파일
+│   └── templates/        # Jinja2 HTML 템플릿
+│       └── admin/        # 관리자 페이지 템플릿
+├── deployments/          # k3s 배포 매니페스트
+│   ├── web.yaml          # FastAPI Deployment, Service
+│   ├── hpa.yaml          # HPA 설정
+│   ├── db-policy.yaml    # NetworkPolicy 설정
+│   └── rbac-restrict.yaml # RBAC 설정
+├── k3s/
+│   └── db/               # PostgreSQL 배포 설정
+│       ├── postgres-deploy.yaml  # PostgreSQL Deployment, Service
+│       └── storage.yaml          # PV, PVC 설정
+├── .gitignore
+├── Dockerfile            # 컨테이너 이미지 빌드
+├── grafana-svc.yaml      # Grafana NodePort 설정
+├── polaris-svc.yaml      # Polaris NodePort 설정
+└── requirements.txt      # Python 의존성 목록
 ```
 
