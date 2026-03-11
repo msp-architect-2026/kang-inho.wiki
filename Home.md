@@ -1,21 +1,29 @@
-Welcome to the kang-inho wiki!
 
-## 1. 기술 설계 및 명세 (Technical Specs)
+## 프로젝트 개요
 
-#### 프로젝트 구현을 위한 세부 설계 정보는 각 위키 페이지에서 관리함.
+FastAPI 게시판 애플리케이션을 k3s 쿠버네티스 클러스터에 배포하고, GitHub Actions 기반 13단계 파이프라인으로 빌드, 보안 스캔, AI 분석, 자동 배포를 통합한 DevSecOps 시스템입니다.
 
-- [Infra & Application]: K3s 클러스터 구조, 네트워크 정책 설계 정보, 사용 기술 스택.
+- 개발 기간: 2026.02.26 ~ 2026.03.12
+- 개발 환경: Ubuntu 22.04, k3s, Docker
 
-- [ERD]: 서비스 및 보안 데이터 통합 스키마 명세.
+## 목차
 
-- [API]: 게시판 및 관리자 대시보드 인터페이스 규격.
+| 문서 | 설명 |
+|------|------|
+| [API](API) | API 엔드포인트 목록 및 요청/응답 형식 |
+| [Application Architecture](Application-Architecture) | 기술 스택 선택 근거 및 앱 구조 설명 |
+| [ERD](ERD) | DB 스키마 및 테이블 관계 설명 |
+| [Infra Architecture](Infra-Architecture) | 인프라 전체 구성 및 k3s 클러스터 설명 |
+| [Monitoring](Monitoring) | Grafana / Prometheus 모니터링 구성 |
+| [DevSecOps Pipeline](DevSecOps-Pipeline) | GitHub Actions 파이프라인 13단계 설명 |
+| [Security](Security) | 보안 구성 및 공격/장애 시나리오 테스트 |
+| [Performance Test](Performance-Test) | 부하 테스트 계획, 진행, 결과 및 회고 |
 
-## 2. 핵심 기능 정의 (Core Features)
-- Service: 사용자 중심의 게시판 시스템 운영.
+## 개발 기간 및 마일스톤
 
-- Security: 관리자 전용 보안 관제 대시보드 및 AI 기반 취약점 분석.
-
-## 3. 프로젝트 관리 (Project Management)
-- [Milestones & Issues]: 전체 일정 및 주차별 일감 관리 현황.
-
-- [Change Log]: 설계 변경 및 인프라 최적화 이력 기록.
+| 마일스톤 | 내용 | 기간 |
+|------|------|------|
+| 마일스톤 1 | 개발 환경 구성 및 애플리케이션 컨테이너화 | 02.26 ~ 03.02 |
+| 마일스톤 2 | CI/CD 파이프라인 구축 및 자동 배포 | 03.03 ~ 03.06 |
+| 마일스톤 3 | 보안 검증 및 취약점 개선 | 03.07 ~ 03.10 |
+| 마일스톤 4 | 성능 테스트 및 프로젝트 문서화 | 03.11 ~ 03.12 |
