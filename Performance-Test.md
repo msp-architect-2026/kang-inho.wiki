@@ -35,12 +35,10 @@ engine = create_engine(
 ```
 
 ### 2. HPA 적용
-```yaml
-# hpa.yaml
-minReplicas: 2
-maxReplicas: 10
-targetCPUUtilizationPercentage: 50
-```
+<img width="192" height="54" alt="image" src="https://github.com/user-attachments/assets/2245ba82-e323-4843-9085-7c30cbe8283d" />
+
+<img width="274" height="34" alt="image" src="https://github.com/user-attachments/assets/c7a3141d-52a9-477f-9b65-abbfd9da7443" />
+
 
 CPU 사용률이 50%를 초과하면 Pod를 자동으로 최대 10개까지 증설합니다.
 
