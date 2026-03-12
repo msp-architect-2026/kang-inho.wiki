@@ -100,27 +100,35 @@ SQL Injection의 대표 패턴인 `' OR '1'='1`을 아이디란에 입력합니�
 
 ## 2. Brute Force 로그인 공격
 
-### STEP 1. 테스트 전 정상 상태 확인
+### STEP 1. Rate Limiting 적용 코드 확인
 
-테스트 시작 전 Web 네임스페이스의 FastAPI Pod 2개 정상 Running 상태를 확인합니다.
+slowapi Rate Limiting 적용 코드. 로그인 엔드포인트에 5회/1분 제한을 설정하여 Brute Force 공격을 차단합니다.
 
-<img width="580" alt="image" src="https://github.com/user-attachments/assets/8f3a01d5-59c3-495f-bcd8-bd88773c5d3e" />
+<img width="280" height="47" alt="image" src="https://github.com/user-attachments/assets/cd976524-957c-4dc3-bc31-0da1139ab51b" />
 
-### STEP 2. Brute Force 공격 실행
+<img width="140" height="62" alt="image" src="https://github.com/user-attachments/assets/c8470555-9532-4e6e-8413-94e99c8d699f" />
 
-틀린 비밀번호로 20회 반복 로그인을 시도합니다. 전 구간 303 See Other가 반환되며 차단 없이 모든 요청이 처리됩니다. Rate Limiting이 구현되어 있지 않아 무제한 Brute Force 공격이 가능합니다.
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/b960db20-d88b-4354-ba66-f36a070ae213" />
+### STEP 2. Brute Force 공격 실행(20회 반복)
 
-### STEP 3. 서버 로그에서 반복 요청 확인
+Rate Limiting 적용 후 동일하게 20회 반복 로그인 시도. 10번째 요청부터 429 Too Many Requests가 반환됩니다.
 
-서버 로그에서 동일 IP(10.42.0.1)의 반복 POST /login 요청을 확인합니다. 차단 없이 모든 요청이 수신되며 Rate Limiting 미구현으로 Brute Force 공격에 취약한 상태입니다.
+<img width="500" height="284" alt="image" src="https://github.com/user-attachments/assets/67a4a7f3-2764-493b-a713-2a0cf4c986e8" />
 
-<img width="750" alt="image" src="https://github.com/user-attachments/assets/20aace05-cc50-434a-a570-bf44d410c0fd" />
+Pod가 2개 운영 중이라 요청이 분산되어 카운트가 Pod별로 독립적으로 집계됩니다. 429 응답이 반환되는 것으로 Rate Limiting이 정상 동작함을 확인합니다.
 
-틀린 비밀번호 20회 반복 시도에도 차단 없이 전 구간 303 See Other가 반환됩니다. Rate Limiting, 계정 잠금, IP 차단이 구현되어 있지 않아 현재 무제한 로그인 시도가 가능합니다.
 
-개선 방향: slowapi 라이브러리로 Rate Limiting 적용, Nginx Ingress Controller limit_req 모듈 활용, fail2ban으로 반복 실패 IP 차단을 적용합니다.
+### STEP 3. 브라우저 확인
+
+5회 초과 시 {"error":"Rate limit exceeded: 5 per 1 minute"} 반환. 1분 후 재시도 가능하며 Brute Force 공격이 차단됩니다.
+
+<img width="350" height="217" alt="image" src="https://github.com/user-attachments/assets/08e68e65-2d72-4cee-bcaf-39b3cd9f8ce5" />
+
+### STEP 4. 서버 로그 확인
+
+서버 로그에서 429 응답 확인. Rate Limiting이 정상 동작하여 반복 로그인 시도가 차단됩니다.
+
+<img width="380" height="377" alt="image" src="https://github.com/user-attachments/assets/cc9ef41b-f423-4223-bd11-54970b784c34" />
 
 
 
