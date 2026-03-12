@@ -17,6 +17,7 @@ FastAPI 게시판 애플리케이션을 k3s 쿠버네티스 클러스터에 배�
 | [Monitoring](Monitoring) | Grafana / Prometheus 모니터링 구성 |
 | [DevSecOps Pipeline](DevSecOps-Pipeline) | GitHub Actions 파이프라인 13단계 설명 |
 | [Security](Security) | 보안 구성 및 공격/장애 시나리오 테스트 |
+| [Attack & Failure Scenario Test](Attack-&-Failure-Scenario-Test) | AI 보고서 기반 취약점 수정 이력 |
 | [Performance Test](Performance-Test) | 부하 테스트 계획, 진행, 결과 및 회고 |
 | [Vulnerability Fix History](Vulnerability-Fix-History) | AI 보고서 기반 취약점 수정 이력 |
 
