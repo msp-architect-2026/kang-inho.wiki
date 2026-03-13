@@ -59,4 +59,7 @@ GitHub Issue의 AI 분석 리포트를 확인하고 취약점 수정 후 재푸�
 | 조건 | 결과 |
 |------|------|
 | Critical 0개 | 배포 진행 |
-| Critical 1개 이상 | 배포 중단 
+| Critical 1개 이상 | 배포 중단
+
+---
+[← 이전: Monitoring](https://github.com/msp-architect-2026/kang-inho/wiki/Monitoring) | [목록](https://github.com/msp-architect-2026/kang-inho/wiki/Home) | [다음: Security →](https://github.com/msp-architect-2026/kang-inho/wiki/Security) 
