@@ -50,7 +50,9 @@ DB replica를 1로 복구 후 Pod Running 상태를 확인합니다. 서비스�
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/343710a7-32e6-4c0b-8bde-005927f08c54" />
 
-## 3. SQL Injection 시도
+# 공격 시나리오 테스트
+
+## 1. SQL Injection 시도
 
 로그인 창에서 `' OR '1'='1` 입력하여 차단을 확인합니다. FastAPI + SQLAlchemy ORM이 기본적으로 막아주는 것을 증명합니다.
 
@@ -74,9 +76,7 @@ SQL Injection의 대표 패턴인 `' OR '1'='1`을 아이디란에 입력합니�
 
 <img width="750" alt="image" src="https://github.com/user-attachments/assets/497b1b51-0389-4f48-8e4d-090f82a06df3" />
 
-# 공격 시나리오 테스트
-
-## 1. XSS 시도
+## 2. XSS 시도
 
 게시글 작성에서 `<script>alert('XSS')</script>` 입력하여 Jinja2 자동 이스케이프로 차단되는 것을 확인합니다.
 
@@ -98,7 +98,7 @@ SQL Injection의 대표 패턴인 `' OR '1'='1`을 아이디란에 입력합니�
 
 <img width="750" alt="image" src="https://github.com/user-attachments/assets/4597a263-2bd3-4ea9-9751-5676cc3c3ab0" />
 
-## 2. Brute Force 로그인 공격
+## 3. Brute Force 로그인 공격
 
 ### STEP 1. Rate Limiting 적용 코드 확인
 
