@@ -110,3 +110,6 @@ kang-inho/
 └── requirements.txt      # Python 의존성 목록
 ```
 
+---
+[← 이전: API](https://github.com/msp-architect-2026/kang-inho/wiki/API) | [목록](https://github.com/msp-architect-2026/kang-inho/wiki/Home) | [다음: ERD →](https://github.com/msp-architect-2026/kang-inho/wiki/ERD)
+
