@@ -130,7 +130,8 @@ Pod가 2개 운영 중이라 요청이 분산되어 카운트가 Pod별로 독�
 
 <img width="380" height="377" alt="image" src="https://github.com/user-attachments/assets/cc9ef41b-f423-4223-bd11-54970b784c34" />
 
-
+---
+[← 이전: Security](https://github.com/msp-architect-2026/kang-inho/wiki/Security) | [목록](https://github.com/msp-architect-2026/kang-inho/wiki/Home) | [다음: Performance Test →](https://github.com/msp-architect-2026/kang-inho/wiki/Performance-Test)
 
 
 
