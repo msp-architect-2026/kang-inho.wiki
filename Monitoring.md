@@ -34,3 +34,6 @@ Grafana 대시보드를 통해 아래 메트릭을 실시간으로 확인할 수
 - Pod 상태 및 재시작 횟수
 - 네트워크 트래픽
 - 노드 디스크 사용량
+
+---
+[← 이전: Infra Architecture](https://github.com/msp-architect-2026/kang-inho/wiki/Infra-Architecture) | [목록](https://github.com/msp-architect-2026/kang-inho/wiki/Home) | [다음: DevSecOps Pipeline →](https://github.com/msp-architect-2026/kang-inho/wiki/DevSecOps-Pipeline)
